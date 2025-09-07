@@ -1,0 +1,59 @@
+const fileInput = document.getElementById('fileInput');
+const sidebar = document.getElementById('sidebar');
+const mainImage = document.getElementById('mainImage');
+const controls = document.getElementById('controls');
+
+let scale = 1;
+let rotation = 0;
+
+// Load images into sidebar
+fileInput.addEventListener('change', function () {
+  const files = this.files;
+  sidebar.innerHTML = '';
+
+  for (let i = 0; i < files.length; i++) {
+    const img = document.createElement('img');
+    img.src = URL.createObjectURL(files[i]);
+
+    img.onclick = () => {
+      mainImage.src = img.src;
+      scale = 1;
+      rotation = 0;
+      updateImage();
+      controls.hidden = false;
+    };
+
+    sidebar.appendChild(img);
+  }
+});
+
+// Image transform functions
+function zoomIn() {
+  scale += 0.2;
+  updateImage();
+}
+
+function zoomOut() {
+  scale = Math.max(0.4, scale - 0.2);
+  updateImage();
+}
+
+function rotateLeft() {
+  rotation -= 90;
+  updateImage();
+}
+
+function rotateRight() {
+  rotation += 90;
+  updateImage();
+}
+
+function resetView() {
+  scale = 1;
+  rotation = 0;
+  updateImage();
+}
+
+function updateImage() {
+  mainImage.style.transform = `scale(${scale}) rotate(${rotation}deg)`;
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Medical Image Viewer (Intern Project)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>Medical Image Viewer ( Project)</header>
+
+  <div id="upload-area">
+    <label for="imageInput">Select medical images:</label>
+    <input type="file" id="imageInput" multiple accept="image/*" />
+  </div>
+
+  <div id="sidebar"></div>
+
+  <div id="main-view">
+    <img id="main-image" src="" alt="No Image Loaded" />
+    <div class="controls">
+      <button type="button" onclick="zoomIn()">Zoom +</button>
+      <button type="button" onclick="zoomOut()">Zoom −</button>
+      <button type="button" onclick="rotateLeft()">Rotate ⟲</button>
+      <button type="button" onclick="rotateRight()">Rotate ⟳</button>
+      <button type="button" onclick="resetImage()">Reset</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
